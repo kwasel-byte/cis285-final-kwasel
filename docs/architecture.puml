@@ -1,0 +1,33 @@
+@startuml architecture
+title Spliit - Application Architecture
+
+skinparam monochrome true
+skinparam shadowing false
+
+actor User
+
+node "Web Browser" {
+    component "Next.js / React UI" as UI
+}
+
+node "Next.js Application Server" {
+    component "Application Pages\nsrc/app" as Pages
+    component "UI Components\nsrc/components" as Components
+    component "tRPC API\nsrc/app/api/trpc" as API
+    component "Group and Category Routers\nsrc/trpc/routers" as Routers
+    component "Application Logic\nsrc/lib" as Logic
+    component "Prisma ORM" as Prisma
+}
+
+database "PostgreSQL" as DB
+
+User --> UI
+UI --> Pages
+Pages --> Components
+UI --> API
+API --> Routers
+Routers --> Logic
+Logic --> Prisma
+Prisma --> DB
+
+@enduml
