@@ -79,3 +79,74 @@ Concurrent requests and full end-to-end testing
 have not been completed. Recurring expense behavior
 requires additional independent verification.
 
+
+## 9. AI Design Review
+
+Date: December 9, 2026
+
+### Review Request
+
+Review the final project architecture, database
+model, functional requirements, sequence diagram,
+source code, and testing documentation against
+the CIS 285 final project instructions.
+
+### Review Findings and Corrections
+
+1. Database diagrams were missing three enum
+   definitions.
+
+   Correction: Added SplitMode, RecurrenceRule,
+   and ActivityType to both database diagrams.
+
+2. The feature plan contained ten functional
+   requirements instead of the required 3-5.
+
+   Correction: Consolidated them into five
+   functional requirements.
+
+3. Acceptance criteria needed Given/When/Then
+   formatting.
+
+   Correction: Updated the acceptance criteria.
+
+4. The add-expense request flow was missing.
+
+   Correction: Documented the request flow using
+   actual application source filenames.
+
+5. The affected source files needed documentation.
+
+   Correction: Added frontend, backend, database,
+   testing, and demo script filenames.
+
+6. The migration lock file contained unnecessary
+   formatting changes.
+
+   Correction: Restored the original migration
+   lock file while preserving the new migration.
+
+7. The original feature branch name did not match
+   the assignment requirements.
+
+   Correction: Preserved the existing commits in
+   feature/kwasel-final.
+
+### Key AI Requests and Results
+
+- Architecture analysis: Created PlantUML diagrams.
+- Feature implementation: Added close and reopen
+  functionality with server-side validation.
+- Testing assistance: Created eight new unit tests.
+- Debugging assistance: Resolved Prisma, Jest,
+  and browser hydration issues.
+- Documentation review: Corrected the feature plan
+  and database diagrams.
+
+### Remaining Limitations
+
+The complete design review was performed after
+implementation. Concurrent requests, recurring
+expense behavior, and full end-to-end testing
+require additional verification.
+
