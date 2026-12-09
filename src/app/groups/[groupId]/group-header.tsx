@@ -5,6 +5,7 @@ import { ShareButton } from '@/app/groups/[groupId]/share-button'
 import { Skeleton } from '@/components/ui/skeleton'
 import Link from 'next/link'
 import { useCurrentGroup } from './current-group-context'
+import { GroupStatus } from './group-status'
 
 export const GroupHeader = () => {
   const { isLoading, groupId, group } = useCurrentGroup()
@@ -20,6 +21,7 @@ export const GroupHeader = () => {
           )}
         </Link>
       </h1>
+      <GroupStatus />
 
       <div className="flex gap-2 justify-between">
         <GroupTabs groupId={groupId} />

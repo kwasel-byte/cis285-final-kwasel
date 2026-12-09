@@ -24,28 +24,36 @@ export default function GroupExpensesPageClient({
   enableReceiptExtract: boolean
 }) {
   const t = useTranslations('Expenses')
-  const { groupId } = useCurrentGroup()
+  const { groupId, group } = useCurrentGroup()
 
   return (
     <>
       <TrackPage path={`/groups/${groupId}/expenses`} />
+
       <Card className="mb-4 rounded-none -mx-4 border-x-0 sm:border-x sm:rounded-lg sm:mx-0">
         <div className="flex flex-1">
           <CardHeader className="flex-1 p-4 sm:p-6">
             <CardTitle>{t('title')}</CardTitle>
             <CardDescription>{t('description')}</CardDescription>
           </CardHeader>
+
           <CardHeader className="p-4 sm:p-6 flex flex-row space-y-0 gap-2">
             <ExportButton groupId={groupId} />
-            {enableReceiptExtract && <CreateFromReceiptButton />}
-            <Button asChild size="icon">
-              <Link
-                href={`/groups/${groupId}/expenses/create`}
-                title={t('create')}
-              >
-                <Plus className="w-4 h-4" />
-              </Link>
-            </Button>
+
+            {group && !group.isClosed && (
+              <>
+                {enableReceiptExtract && <CreateFromReceiptButton />}
+
+                <Button asChild size="icon">
+                  <Link
+                    href={`/groups/${groupId}/expenses/create`}
+                    title={t('create')}
+                  >
+                    <Plus className="w-4 h-4" />
+                  </Link>
+                </Button>
+              </>
+            )}
           </CardHeader>
         </div>
 
