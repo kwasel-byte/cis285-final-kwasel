@@ -15,6 +15,7 @@ entity "Group" as G {
     currencyCode : String?
     createdAt : DateTime
     deleteAt : DateTime?
+    isClosed : Boolean
 }
 
 entity "Participant" as P {
