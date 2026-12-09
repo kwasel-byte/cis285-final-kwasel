@@ -216,3 +216,41 @@ The original feature branch was feature/close-group.
 Its commits were preserved in feature/kwasel-final
 to match the required branch name.
 
+
+## 15. Out of Scope
+
+- User authentication and permissions.
+- Permanent deletion of closed groups.
+- Automatic settlement of outstanding balances.
+- Changes to existing expense calculation rules.
+
+## 16. API and User Interface Design
+
+The close and reopen tRPC procedures accept a
+nonempty group ID validated using Zod.
+
+The close procedure checks outstanding balances
+before updating the group status.
+
+The create, update, and delete expense procedures
+check whether the group is open before allowing
+expense modifications.
+
+The group header displays the current status and
+the Close Group or Reopen Group button.
+
+Closed groups display a warning message and
+read-only expense details.
+
+New interface text is stored in messages/en-US.json.
+
+## 17. Requirements Traceability
+
+| Requirement | Verification | Result |
+| --- | --- | --- |
+| FR-01 | Close settled group | Passed |
+| FR-02 | Reject unsettled group closure | Passed |
+| FR-03 | Reject closed group modifications | Validation passed; full integration testing pending |
+| FR-04 | Preserve history and status after refresh | Passed manually |
+| FR-05 | Reopen group and restore controls | Passed |
+
