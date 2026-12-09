@@ -8,6 +8,9 @@ const createJestConfig = nextJest({
 
 // Add any custom config to be passed to Jest
 const config: Config = {
+  moduleNameMapper: {
+    '^@/(.*)$': '<rootDir>/src/$1',
+  },
   // jsdom, with the process timezone pinned per project (see below).
   testEnvironment: '<rootDir>/jest.environment.ts',
   // Jest's default testMatch would pick up the Playwright specs in e2e/, which
