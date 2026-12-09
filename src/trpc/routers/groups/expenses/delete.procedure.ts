@@ -1,4 +1,5 @@
 import { deleteExpense } from '@/lib/api'
+import { ensureGroupIsOpen } from '@/lib/group-status'
 import { baseProcedure } from '@/trpc/init'
 import { z } from 'zod'
 
@@ -11,6 +12,7 @@ export const deleteGroupExpenseProcedure = baseProcedure
     }),
   )
   .mutation(async ({ input: { expenseId, groupId, participantId } }) => {
+    await ensureGroupIsOpen(groupId)
     await deleteExpense(groupId, expenseId, participantId)
     return {}
   })
