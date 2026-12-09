@@ -98,4 +98,28 @@ E ||--o| R : recurring
 E ||--o{ EP : splits
 P ||--o{ EP : receives
 
+enum SplitMode {
+  EVENLY
+  BY_SHARES
+  BY_PERCENTAGE
+  BY_AMOUNT
+}
+
+enum RecurrenceRule {
+  NONE
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+enum ActivityType {
+  UPDATE_GROUP
+  CREATE_EXPENSE
+  UPDATE_EXPENSE
+  DELETE_EXPENSE
+  SCHEDULE_GROUP_DELETION
+  RESTORE_GROUP
+}
+
 @enduml
