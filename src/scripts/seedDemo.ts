@@ -4,6 +4,33 @@ import { prisma } from '@/lib/prisma'
 async function main() {
   const groupId = 'final-demo'
 
+  const participants = [
+    { id: 'final-demo-kassim', name: 'Kassim' },
+    { id: 'final-demo-alex', name: 'Alex' },
+    { id: 'final-demo-john', name: 'John' },
+  ]
+
+  const expenses = [
+    {
+      id: 'final-demo-dinner',
+      title: 'Dinner',
+      amount: 9000,
+      paidById: 'final-demo-kassim',
+    },
+    {
+      id: 'final-demo-lunch',
+      title: 'Lunch',
+      amount: 3000,
+      paidById: 'final-demo-alex',
+    },
+    {
+      id: 'final-demo-parking',
+      title: 'Parking',
+      amount: 3000,
+      paidById: 'final-demo-john',
+    },
+  ]
+
   await prisma.group.upsert({
     where: { id: groupId },
     update: {},
@@ -15,27 +42,19 @@ async function main() {
       currencyCode: 'USD',
       isClosed: false,
       participants: {
-        create: [
-          { id: 'final-demo-kassim', name: 'Kassim' },
-          { id: 'final-demo-alex', name: 'Alex' },
-          { id: 'final-demo-john', name: 'John' },
-        ],
+        create: participants,
       },
       expenses: {
-        create: {
-          id: 'final-demo-dinner',
-          title: 'Dinner',
-          amount: 9000,
-          paidById: 'final-demo-kassim',
+        create: expenses.map((expense) => ({
+          ...expense,
           splitMode: 'EVENLY',
           paidFor: {
-            create: [
-              { participantId: 'final-demo-kassim', shares: 1 },
-              { participantId: 'final-demo-alex', shares: 1 },
-              { participantId: 'final-demo-john', shares: 1 },
-            ],
+            create: participants.map((participant) => ({
+              participantId: participant.id,
+              shares: 1,
+            })),
           },
-        },
+        })),
       },
     },
   })

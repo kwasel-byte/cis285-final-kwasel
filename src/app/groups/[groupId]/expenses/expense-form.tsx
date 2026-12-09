@@ -191,6 +191,7 @@ export function ExpenseForm({
   runtimeFeatureFlags: RuntimeFeatureFlags
 }) {
   const t = useTranslations('ExpenseForm')
+  const statusT = useTranslations('GroupStatus')
   const locale = useLocale() as Locale
   const isCreate = expense === undefined
   const searchParams = useSearchParams()
@@ -633,9 +634,7 @@ export function ExpenseForm({
         }
       >
         {group.isClosed && (
-          <p className="mb-4 text-muted-foreground">
-            This group is closed. Expense details are read-only.
-          </p>
+          <p className="mb-4 text-muted-foreground">{statusT('readOnly')}</p>
         )}
         <fieldset disabled={group.isClosed}>
           <Card>
