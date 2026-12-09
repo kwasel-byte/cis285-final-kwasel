@@ -1,0 +1,126 @@
+@startuml
+title Spliit - Database Entity Relationship Diagram
+
+skinparam monochrome true
+skinparam shadowing false
+hide circle
+skinparam linetype ortho
+
+entity "Group" as G {
+    * id : String <<PK>>
+    --
+    name : String
+    information : String?
+    currency : String
+    currencyCode : String?
+    createdAt : DateTime
+    deleteAt : DateTime?
+    isClosed : Boolean
+}
+
+entity "Participant" as P {
+    * id : String <<PK>>
+    --
+    name : String
+    groupId : String <<FK>>
+}
+
+entity "Category" as C {
+    * id : Int <<PK>>
+    --
+    grouping : String
+    name : String
+}
+
+entity "Expense" as E {
+    * id : String <<PK>>
+    --
+    groupId : String <<FK>>
+    paidById : String <<FK>>
+    categoryId : Int <<FK>>
+    expenseDate : DateTime
+    title : String
+    amount : Int
+    originalAmount : Int?
+    originalCurrency : String?
+    conversionRate : Decimal?
+    isReimbursement : Boolean
+    splitMode : SplitMode
+    createdAt : DateTime
+    notes : String?
+    recurrenceRule : RecurrenceRule?
+    recurringExpenseLinkId : String?
+}
+
+entity "ExpenseDocument" as D {
+    * id : String <<PK>>
+    --
+    url : String
+    width : Int
+    height : Int
+    expenseId : String? <<FK>>
+}
+
+entity "RecurringExpenseLink" as R {
+    * id : String <<PK>>
+    --
+    groupId : String
+    currentFrameExpenseId : String <<FK, UNIQUE>>
+    nextExpenseCreatedAt : DateTime?
+    nextExpenseDate : DateTime
+    anchorDay : Int?
+}
+
+entity "ExpensePaidFor" as EP {
+    * expenseId : String <<PK, FK>>
+    * participantId : String <<PK, FK>>
+    --
+    shares : Int
+}
+
+entity "Activity" as A {
+    * id : String <<PK>>
+    --
+    groupId : String <<FK>>
+    time : DateTime
+    activityType : ActivityType
+    participantId : String?
+    expenseId : String?
+    data : String?
+}
+
+G ||--o{ P : contains
+G ||--o{ E : contains
+G ||--o{ A : records
+P ||--o{ E : pays
+C ||--o{ E : categorizes
+E |o--o{ D : contains
+E ||--o| R : recurring
+E ||--o{ EP : splits
+P ||--o{ EP : receives
+
+enum SplitMode {
+  EVENLY
+  BY_SHARES
+  BY_PERCENTAGE
+  BY_AMOUNT
+}
+
+enum RecurrenceRule {
+  NONE
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+enum ActivityType {
+  UPDATE_GROUP
+  CREATE_EXPENSE
+  UPDATE_EXPENSE
+  DELETE_EXPENSE
+  SCHEDULE_GROUP_DELETION
+  RESTORE_GROUP
+}
+
+@enduml

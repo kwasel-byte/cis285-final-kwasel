@@ -561,6 +561,7 @@ async function createRecurringExpenses() {
     await prisma.recurringExpenseLink.findMany({
       where: {
         nextExpenseCreatedAt: null,
+        currentFrameExpense: { group: { isClosed: false } },
         nextExpenseDate: {
           lte: utcDateFromLocal,
         },

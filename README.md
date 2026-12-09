@@ -1,3 +1,60 @@
+# CIS 285 Final Project
+
+**Student:** Kassim Wasel
+
+**Feature:** F1 - Close and Reopen Group
+
+## Feature Description
+
+Users can close a group after all balances have been
+settled. Closed groups prevent adding, editing, and
+deleting expenses while preserving expense history.
+Users can reopen a group when needed.
+
+## How to Try the Feature
+
+1. Create a GitHub Codespace on the main branch.
+2. Wait for the automatic setup to finish.
+3. Open port 3000 from the Ports tab.
+4. Navigate to /groups/final-demo.
+5. Try closing the group with outstanding balances.
+6. Settle all outstanding balances.
+7. Close the group and verify the expense restrictions.
+8. Reopen the group.
+
+## Testing
+
+- 526 automated tests passed.
+- 46 test suites passed.
+- 8 new distinct unit tests.
+- TypeScript and formatting checks passed.
+- Lint: 0 errors and 21 warnings.
+
+## Project Documentation
+
+- [Feature Plan](docs/final/feature-plan.md)
+- [Test Results](docs/final/test-results.md)
+- [AI Usage Log](AI_LOG.md)
+- [Architecture Diagram](design/final/architecture.png)
+- [Original Data Model](design/final/data-model.png)
+- [Updated Data Model](design/final/data-model-updated.png)
+- [Sequence Diagram](design/final/sequence.png)
+- [Pull Request](https://github.com/kwasel-byte/cis285-final-kwasel/pull/2)
+
+## Known Limitations
+
+Concurrent requests, recurring expense behavior,
+and full end-to-end testing require additional verification.
+
+## Credits
+
+This project extends the original
+[Spliit](https://github.com/spliit-app/spliit)
+application by Sebastien Castiel and contributors.
+The original MIT License is preserved.
+
+---
+
 # CIS 285 Final Project Starter (Spliit)
 
 This repository is the **starter template** for the CIS 285 Software Engineering Tools final project at the University of Michigan–Dearborn. It contains [Spliit](https://github.com/spliit-app/spliit) (MIT License, by Sebastien Castiel and contributors), copied from upstream commit [`f293974`](https://github.com/spliit-app/spliit/commit/f293974bb3f0da063c1ced76a4abeb48eddee1e3) (Nov 12, 2026), plus a dev container set up for GitHub Codespaces.

@@ -593,5 +593,21 @@
     "updateTitle": "Update available",
     "updateDescription": "A new version of Spliit is available.",
     "reload": "Reload"
+  },
+  "GroupStatus": {
+    "open": "Open",
+    "closed": "Closed",
+    "close": "Close Group",
+    "reopen": "Reopen Group",
+    "pending": "Please wait...",
+    "confirm": "Are you sure you want to close this group?",
+    "reopened": "Group reopened",
+    "closedSuccess": "Group closed",
+    "reopenedDescription": "You can now modify expenses.",
+    "closedDescription": "All expenses are now read-only.",
+    "error": "Unable to change group status",
+    "retry": "Please try again.",
+    "warning": "This group is closed. Reopen it to modify expenses.",
+    "readOnly": "This group is closed. Expense details are read-only."
   }
 }
