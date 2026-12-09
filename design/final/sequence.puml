@@ -1,0 +1,41 @@
+@startuml
+title Close Group - Sequence Diagram
+
+actor User
+participant "Group Status UI" as UI
+participant "tRPC Close Group" as API
+participant "Balance Calculator" as BC
+participant "Prisma ORM" as ORM
+database "PostgreSQL" as DB
+
+User -> UI: Click Close Group
+UI -> User: Request confirmation
+User -> UI: Confirm
+UI -> API: close(groupId)
+
+API -> ORM: Find group
+ORM -> DB: Query group
+DB --> ORM: Group details
+ORM --> API: Group details
+
+API -> ORM: Retrieve expenses
+ORM -> DB: Query expenses
+DB --> ORM: Expense records
+ORM --> API: Expense records
+
+API -> BC: Calculate balances
+BC --> API: Participant balances
+
+alt Outstanding balances
+    API --> UI: Reject closure
+    UI --> User: Display error message
+else All balances settled
+    API -> ORM: Set isClosed = true
+    ORM -> DB: Update group
+    DB --> ORM: Updated group
+    ORM --> API: Success
+    API --> UI: Group closed
+    UI --> User: Display Closed status
+end
+
+@enduml
